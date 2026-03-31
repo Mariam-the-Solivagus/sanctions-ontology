@@ -1,0 +1,39 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sliv: <https://w3id.org/sanctions/ontology#> .
+@prefix undo: <https://w3id.org/un/ontology/undo/> .
+@prefix cdm: <http://publications.europa.eu/ontology/cdm#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://w3id.org/sanctions/ontology>
+    a owl:Ontology ;
+    rdfs:label "Sanctions Legislative Implementation Vocabulary (SLIV)" ;
+    dc:description "An OWL vocabulary extending the UN System Document Ontology (UNDO) for linking UN Security Council sanctions resolutions to their EU implementing regulations and designated entities." ;
+    dc:creator "Mariam-the-Solivagus" .
+
+sliv:implementedBy a owl:ObjectProperty ;
+    rdfs:domain undo:Resolution ;
+    rdfs:range cdm:regulation ;
+    rdfs:label "implemented by" ;
+    rdfs:comment "Links a UN Security Council resolution to the EU Council regulation that formally implements it as restrictive measures." .
+
+sliv:implements a owl:ObjectProperty ;
+    owl:inverseOf sliv:implementedBy ;
+    rdfs:domain cdm:regulation ;
+    rdfs:range undo:Resolution ;
+    rdfs:label "implements" ;
+    rdfs:comment "Links an EU Council regulation to the UN Security Council resolution it formally implements." .
+
+sliv:designatedUnder a owl:ObjectProperty ;
+    rdfs:label "designated under" ;
+    rdfs:comment "Links a sanctioned entity to the UN Security Council resolution under which it was designated." .
+
+sliv:designates a owl:ObjectProperty ;
+    owl:inverseOf sliv:designatedUnder ;
+    rdfs:label "designates" ;
+    rdfs:comment "Links a UN Security Council resolution to an entity it designates for sanctions." .
+
+sliv:relatedSanctionsProgram a owl:ObjectProperty ;
+    rdfs:domain undo:Resolution ;
+    rdfs:label "related sanctions program" ;
+    rdfs:comment "Links a UN Security Council resolution to a national sanctions program implementing the same regime." .
